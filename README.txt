@@ -1,1 +1,1 @@
-STRATOS v21: upload all files to site root keeping folders; keep images/ and assets/plans/. Check /assets/site.css?v=210 first line "Stratos site.css v21.0".
+STRATOS v23.1: upload all files to site root keeping folders; keep images/ and assets/plans/. Note: pages use site.css?v=230 (index pages ?v=231); check /assets/site.css?v=230 first line "Stratos site.css v23.0".

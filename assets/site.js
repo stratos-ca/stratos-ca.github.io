@@ -95,4 +95,21 @@ else if(b.dataset.k){st[b.dataset.k]=st[b.dataset.k]?0:1;if(b.dataset.k==="still
 else if(b.classList.contains("ax-rs")){for(var k in st)st[k]=0}
 else return;sync()});
 sync()})();
+
+(function(){var g=$(".bgfx");if(!g)return;var cv=document.createElement("canvas"),cx=cv.getContext&&cv.getContext("2d");if(!cx)return;g.appendChild(cv);g.classList.add("live");
+var w=0,h=0,mx=.5,my=.5,px=.5,py=.5,sf=0,last=0,T=0;
+var B=[[.15,.22,.26,.2,.11,.09,.55,0],[.86,.3,.2,.26,.08,.13,.5,1],[.5,.88,.3,.14,.1,.07,.6,2],[.3,.62,.2,.2,.14,.1,.42,0],[.78,.76,.18,.2,.09,.12,.46,1]];
+function pal(){return root.dataset.theme==="dark"?[[201,162,75,.24],[70,120,240,.26],[45,180,160,.17]]:[[201,162,75,.32],[29,78,216,.16],[15,118,110,.20]]}
+function size(){w=Math.max(96,Math.round(innerWidth/9));h=Math.max(64,Math.round(innerHeight/9));cv.width=w;cv.height=h}
+function draw(t){var P=pal(),R=Math.max(w,h);cx.clearRect(0,0,w,h);px+=(mx-px)*.05;py+=(my-py)*.05;
+B.forEach(function(b,i){var x=(b[0]+b[2]*Math.sin(t*b[4]+i)+(px-.5)*.07*(i%2?1:-1))*w,y=(b[1]+b[3]*Math.cos(t*b[5]+i*2)+(py-.5)*.05-sf*.25)*h,r=b[6]*R*.55,c=P[b[7]],gr=cx.createRadialGradient(x,y,0,x,y,r);
+gr.addColorStop(0,"rgba("+c[0]+","+c[1]+","+c[2]+","+c[3]+")");gr.addColorStop(.5,"rgba("+c[0]+","+c[1]+","+c[2]+","+(c[3]*.4).toFixed(3)+")");gr.addColorStop(1,"rgba("+c[0]+","+c[1]+","+c[2]+",0)");cx.fillStyle=gr;cx.fillRect(0,0,w,h)})}
+function loop(ts){requestAnimationFrame(loop);if(document.hidden||STILL()||ts-last<33)return;last=ts;T=ts/1000;draw(T)}
+size();draw(6);
+addEventListener("resize",function(){size();draw(T||6)});
+addEventListener("pointermove",function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+addEventListener("scroll",function(){var m=document.documentElement.scrollHeight-innerHeight;sf=m>0?scrollY/m:0;if(STILL())draw(T||6)},{passive:true});
+new MutationObserver(function(){draw(T||6)}).observe(root,{attributes:true,attributeFilter:["data-theme","class"]});
+requestAnimationFrame(loop)})();
+(function(){var base=FR?"../":"";if(location.protocol==="file:")return;fetch(base+"images/hq/manifest.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(function(list){if(!list||!list.length)return;var set={};list.forEach(function(s){set[s]=1});$$("img[src*='cloudfront.net/thumbnails/']").forEach(function(img){var m=img.src.match(/thumbnails\/([0-9a-f]{8})/);if(m&&set[m[1]]){var q=new Image();q.onload=function(){img.src=q.src};q.src=base+"images/hq/"+m[1]+".jpg"}})}).catch(function(){})})();
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});})();

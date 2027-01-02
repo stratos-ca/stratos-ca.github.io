@@ -1,4 +1,4 @@
-/* Stratos site.css v21.0 */
+/* Stratos site.css v23.0 */
 
 :root{--navy:#0b1f3a;--gold:#c9a24b;--r:4px;--ease:cubic-bezier(.2,.7,.2,1);--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Source Serif 4",Georgia,"Times New Roman",serif}
 [data-theme=light]{--bg:#fff;--bg2:#f4f2ed;--sf:#fff;--bd:#d9d6cf;--tx:#14233a;--mu:#4b586b;--ac:#7a5a12;--ac2:#0b1f3a;--bt:#0b1f3a;--bttx:#fff;color-scheme:light}
@@ -380,3 +380,12 @@ html.a11y-hc .ax-t[aria-pressed=true]{background:#ffd400;color:#000}
 /* v21 */
 .bgfx i,.bgfx::before{animation:none!important}.bgfx::after{display:none!important}
 .cimgs{display:block;gap:0}.cimgs img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* v22 live background */
+.bgfx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bgfx.live i,.bgfx.live::before{display:none!important}
+img{image-rendering:auto}
+
+/* v23 */
+.sec.solid{background:var(--bg)}
+.sec.solid .proj,.sec.solid .pinfo,.sec.solid .spec,.sec.solid .spec>div{background:none}
